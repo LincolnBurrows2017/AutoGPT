@@ -222,6 +222,9 @@ def merge_business_understanding_data(
     merged_business["version"] = 1
     merged_data["business"] = merged_business
 
+    # suggested_prompts lives at the top level (not under `business`) because
+    # it's a UI-only artifact consumed by the frontend, not business understanding
+    # data. The `business` sub-dict feeds the system prompt.
     if input_data.suggested_prompts is not None:
         merged_data["suggested_prompts"] = input_data.suggested_prompts
 

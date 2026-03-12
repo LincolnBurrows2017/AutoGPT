@@ -303,6 +303,11 @@ async def test_populate_understanding_full_flow():
             return_value=mock_input,
         ) as mock_extract,
         patch(
+            "backend.data.tally.generate_suggested_prompts",
+            new_callable=AsyncMock,
+            return_value=["Prompt 1", "Prompt 2", "Prompt 3"],
+        ),
+        patch(
             "backend.data.tally.upsert_business_understanding",
             new_callable=AsyncMock,
         ) as mock_upsert,

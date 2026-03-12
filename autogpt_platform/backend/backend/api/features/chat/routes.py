@@ -53,6 +53,7 @@ from backend.copilot.tools.models import (
     UnderstandingUpdatedResponse,
 )
 from backend.copilot.tracking import track_user_message
+from backend.data.understanding import get_business_understanding
 from backend.data.workspace import get_or_create_workspace
 from backend.util.exceptions import NotFoundError
 
@@ -851,8 +852,6 @@ async def get_suggested_prompts(
     business understanding. Returns an empty list if no custom prompts
     are available.
     """
-    from backend.data.understanding import get_business_understanding
-
     understanding = await get_business_understanding(user_id)
     if understanding is None:
         return SuggestedPromptsResponse(prompts=[])
